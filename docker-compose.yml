@@ -36,7 +36,6 @@ services:
     environment:
       - AIRFLOW__CORE__EXECUTOR=SequentialExecutor 
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
-      - AIRFLOW_CONN_MYSQL_OLTP=mysql://admin:password123@mysql_oltp:3306/saas_production
       - _PIP_ADDITIONAL_REQUIREMENTS=duckdb==0.9.2 dbt-core==1.7.0 dbt-duckdb==1.7.0
     depends_on:
       - mysql_oltp
