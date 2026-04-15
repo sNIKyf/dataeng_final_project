@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: duckdb_sources
+    schema: main
+    tables:
+      - name: source_users
+      - name: source_marketing_spend
+      - name: source_payments
+      - name: source_subscriptions
+      - name: source_events

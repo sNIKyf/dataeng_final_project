@@ -21,4 +21,4 @@ join {{ ref('stg_payments') }} p on u.user_id = p.user_id
   )
 {% endif %}
 
-group by user_id
+group by u.user_id

@@ -1,0 +1,5 @@
+dags/__pycache__/*
+/data/*.duckdb
+*/logs/
+dbt/target/
+dbt/.user.yml

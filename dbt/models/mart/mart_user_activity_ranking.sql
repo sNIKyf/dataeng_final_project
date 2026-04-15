@@ -14,7 +14,7 @@ select
 from {{ ref('stg_events') }}
 
 {% if is_incremental() %}
-  where cast(event_timestamp as timestamp) > (select max(cast(event_timestamp as timestamp)) from {{ ref('stg_events') }} where (user_id, event_name) in (select user_id, event_name from {{ this }}))
+  where event_timestamp > ( select max(event_timestamp) from {{ ref('stg_events') }} )
 {% endif %}
 
 group by user_id, event_name

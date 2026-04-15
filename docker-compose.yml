@@ -45,7 +45,7 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./data:/opt/airflow/data
-
+      - ./dbt:/opt/airflow/dbt
 volumes:
   mysql_data:
   minio_data:

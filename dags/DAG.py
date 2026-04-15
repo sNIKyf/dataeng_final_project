@@ -23,7 +23,7 @@ with DAG(
     @task
     def load_mysql():
         mysql_hook = MySqlHook(mysql_conn_id='saas_mysql')
-        tables = ["raw_users", "raw_subscriptions", "raw_payments"]
+        tables = ["source_users", "source_subscriptions", "source_payments"]
         conn = duckdb.connect(database=DUCKDB_PATH)
         for table in tables:
             df_mysql = mysql_hook.get_pandas_df(f"SELECT * FROM {table}")
@@ -38,8 +38,8 @@ with DAG(
             data = json.load(f)
         df_json = pd.json_normalize(data)
         conn = duckdb.connect(database=DUCKDB_PATH)
-        conn.execute("DROP TABLE IF EXISTS raw_events")
-        conn.execute("CREATE TABLE raw_events AS SELECT * FROM df_json")
+        conn.execute("DROP TABLE IF EXISTS source_events")
+        conn.execute("CREATE TABLE source_events AS SELECT * FROM df_json")
         conn.close()
 
     @task
@@ -53,16 +53,16 @@ with DAG(
         object = s3.get_object(Bucket="marketing", Key="raw_marketing_spend.csv")
         df_minio = pd.read_csv(object["Body"])
         conn = duckdb.connect(database=DUCKDB_PATH)
-        conn.execute("DROP TABLE IF EXISTS raw_marketing_spend")
-        conn.execute("CREATE TABLE raw_marketing_spend AS SELECT * FROM df_minio")
+        conn.execute("DROP TABLE IF EXISTS source_marketing_spend")
+        conn.execute("CREATE TABLE source_marketing_spend AS SELECT * FROM df_minio")
 
         conn.close()
 
     @task
     def run_dbt():
         subprocess.run(
-            ["dbt", "build"],
-            cwd="/opt/airflow/data",
+            ["dbt", "build", "--profiles-dir", "/opt/airflow/dbt"],
+            cwd="/opt/airflow/dbt",
             check=True
         )
 
