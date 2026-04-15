@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "DE_final_project"."main"."seed_subscription_plans";
+    -- dbt seed --
+    
+          COPY "DE_final_project"."main"."seed_subscription_plans" FROM '/opt/airflow/dbt/seeds/seed_subscription_plans.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

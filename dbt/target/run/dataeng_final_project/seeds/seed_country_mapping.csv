@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "DE_final_project"."main"."seed_country_mapping";
+    -- dbt seed --
+    
+          COPY "DE_final_project"."main"."seed_country_mapping" FROM '/opt/airflow/dbt/seeds/seed_country_mapping.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

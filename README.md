@@ -20,9 +20,8 @@ Our pipeline extracts synthetic SaaS data (relational, non-relational, and JSON 
 You will need [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed on your machine.
 
 1. **Clone this repository** to your local machine into some new created folder.
-2. Also copy the data folder from the Drive into the same folder.
-3. Open your terminal in the project root folder.
-4. Run the following command to spin up the infrastructure:
+2. Open your terminal in the project root folder.
+3. Run the following command to spin up the infrastructure:
    ```bash
    docker compose up -d
    ```

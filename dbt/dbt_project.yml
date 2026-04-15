@@ -1,0 +1,20 @@
+name: 'dataeng_final_project'
+version: '1.0.0'
+config-version: 2
+profile: 'dataeng_final_project'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  dataeng_final_project:
+    raw:
+      +materialized: view
+      +tags: ["daily"]
+    stg:
+      +materialized: view
+      +tags: ["daily"]
+    mart:
+      +materialized: table
+      +tags: ["daily"]

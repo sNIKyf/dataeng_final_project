@@ -1,0 +1,7 @@
+dataeng_final_project:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /opt/airflow/data/DE_final_project.duckdb
+      schema: main

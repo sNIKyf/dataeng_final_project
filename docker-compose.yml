@@ -36,6 +36,7 @@ services:
     environment:
       - AIRFLOW__CORE__EXECUTOR=SequentialExecutor 
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - _PIP_ADDITIONAL_REQUIREMENTS=duckdb==0.9.2 dbt-core==1.7.0 dbt-duckdb==1.7.0
     depends_on:
       - mysql_oltp
     ports:
@@ -44,7 +45,7 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./data:/opt/airflow/data
-
+      - ./dbt:/opt/airflow/dbt
 volumes:
   mysql_data:
   minio_data:

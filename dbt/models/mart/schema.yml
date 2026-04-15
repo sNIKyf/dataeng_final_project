@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: mart_monthly_recurring_revenue
+    description: "MRR"
+    columns:
+      - name: timestmp
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_daily_active_users
+    columns:
+      - name: activity_date
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_user_lifetime_value
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+
+  - name: mart_subscription_funnel
+    columns:
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["active", "canceled"]
+
+  - name: mart_marketing_roi
+    columns:
+      - name: date
+        tests:
+          - unique
+          - not_null
