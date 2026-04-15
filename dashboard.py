@@ -3,9 +3,8 @@ import pandas as pd
 import duckdb
 
 
-st.set_page_config(page_title="SaaS Executive Dashboard", layout="wide", page_icon="📈")
-st.title("📈 SaaS Executive Dashboard")
-st.markdown("Live insights connected directly to DuckDB & dbt")
+st.set_page_config(page_title="SaaS Executive Dashboard", layout="wide")
+st.title("Executive Dashboard")
 st.divider()
 
 
@@ -52,7 +51,7 @@ try:
     st.markdown("<br>", unsafe_allow_html=True)
 
 
-    tab1, tab2, tab3 = st.tabs(["💰 Revenue & Marketing", "👥 User Activity", "💳 Subscriptions & Payments"])
+    tab1, tab2, tab3 = st.tabs(["Revenue & Marketing", "User Activity", "Subscriptions & Payments"])
 
     with tab1: 
         col1, col2 = st.columns(2)
@@ -87,6 +86,6 @@ try:
             st.bar_chart(payments.set_index(payments.columns[0]), color="#F39C12")
 
 except duckdb.CatalogException as e:
-    st.error(f"⚠️ Could not find a specific table in DuckDB. \n\nError details: {e}")
+    st.error(f"Could not find a specific table in DuckDB. \n\nError details: {e}")
 except Exception as e:
-    st.error(f"⚠️ An error occurred: {e}")
+    st.error(f"An error occurred: {e}")
